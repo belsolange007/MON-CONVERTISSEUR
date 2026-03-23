@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>MON CONVERTISSEUR</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #513e48, #78b9cb);
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .container {
+      background: rgba(0,0,0,0.4);
+      padding: 30px;
+      border-radius: 15px;
+      text-align: center;
+      width: 320px;
+    }
+    input, select, button {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: none;
+      font-size: 16px;
+    }
+    button {
+      background-color: #ffb361;
+      color: white;
+      cursor: pointer;
+      font-weight: bold;
+      transition: transform 0.2s;
+    }
+    button:hover {
+      transform: scale(1.05);
+    }
+    .result {
+      margin-top: 20px;
+      font-size: 24px;
+      font-weight: bold;
+      transition: all 0.5s ease;
+      opacity: 0;
+    }
+    .show {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <p id="welcome" style="font-size:18px; margin-bottom:10px;">Soyez les bienvenus !</p>
+    <h2>MON CONVERTISSEUR</h2>
+    <input type="number" id="amount" placeholder="Montant">
+    <select id="fromCurrency">
+      <option value="CFA">CFA</option>
+      <option value="USD">USD</option>
+      <option value="EUR">EUR</option>
+      <option value="Livre">Livre</option>
+      <option value="Naira">Naira</option>
+      <option value="Yen">Yen</option>
+      <option value="Yuan">Yuan</option>
+      <option value="Rand">Rand</option>
+      <option value="WON">WON</option>
+    </select>
+    <select id="toCurrency">
+      <option value="USD">USD</option>
+      <option value="CFA">CFA</option>
+      <option value="EUR">EUR</option>
+      <option value="Livre">Livre</option>
+      <option value="Naira">Naira</option>
+      <option value="Yen">Yen</option>
+      <option value="Yuan">Yuan</option>
+      <option value="Rand">Rand</option>
+      <option value="WON">WON</option>
+    </select>
+    <button onclick="convert()">Convertir</button>
+    <div id="result" class="result"></div>
+    <p id="footer" style="font-size:14px; margin-top:30px; color:#a8b8d0;">
+  votre satisfaction mon objectif ! <br> BEL SOLANGE N'DA
+</p>
+  </div>
+
+  <script>
+    const rates = {
+      "CFA_USD": 0.0018,
+      "CFA_EUR": 0.00152,
+      "CFA_Livre": 0.0013,
+      "CFA_Naira": 2.38,
+      "CFA_Yen": 0.28,
+      "CFA_Yuan": 0.012,
+      "CFA_Rand": 0.03,
+      "CFA_WON": 2.3,
+      "USD_CFA": 565.89,
+      "EUR_CFA": 655.96,
+      "Livre_CFA": 760,
+      "Naira_CFA": 0.42,
+      "Yen_CFA": 3.6,
+      "Yuan_CFA": 82,
+      "Rand_CFA": 34,
+      "WON_CFA": 0.43
+    };
+
+    function convert() {
+      const amount = parseFloat(document.getElementById("amount").value);
+      const from = document.getElementById("fromCurrency").value;
+      const to = document.getElementById("toCurrency").value;
+      if (isNaN(amount)) return;
+
+      let key = `${from}_${to}`;
+      let rate = rates[key];
+      if (!rate) {
+        // Si le taux n’existe pas directement, essayer l’inverse
+        key = `${to}_${from}`;
+        rate = rates[key] ? 1 / rates[key] : 1;
+      }
+
+      const result = amount * rate;
+      const resultDiv = document.getElementById("result");
+      resultDiv.textContent = `${result.toFixed(2)} ${to}`;
+      resultDiv.classList.remove("show");
+      void resultDiv.offsetWidth; // reset animation
+      resultDiv.classList.add("show");
+    }
+  </script>
+</body>
+</html>
